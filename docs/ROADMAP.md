@@ -1,0 +1,27 @@
+# Roadmap
+
+## 0.1 Alpha — foundation preview
+- [x] Monorepo, versioning and MIT license
+- [x] Native WinUI 3 Studio source: editing, templates, save/open, build/upload, serial monitor and COM discovery
+- [x] UNO R3 LinkCore library and reference sketch
+- [x] Hosted SDK, CLI, virtual transport, pin-free LED abstraction
+- [x] Documentation, examples and package catalogue manifest
+- [x] Hosted runtime virtual unit tests
+- [ ] Windows build, UI smoke test and physical UNO R3 upload/serial verification
+- [x] Public repository created
+- [ ] Verified release artifacts
+
+## 0.2
+Device inspector, more capabilities, robust connection/reconnection, improved diagnostics, runtime service, protocol verification.
+
+## 0.3
+Code highlighting/autocomplete, multi-file project tree, package installation, GitHub projects, additional hosted languages.
+
+## 0.4
+Pin Studio, sensor graphs, visualization, Hybrid Mode tooling, visual programming prototypes.
+
+## 0.5
+Real Relay, Orbit, Forma and Nori integrations after verifying their APIs and access model. No placeholder endpoints pretending to be live. First experimental ecosystem release.
+
+## 0.9 / 1.0
+Productions and Registry integrations, firmware distribution, supported boards, public SDKs, stable documentation and releases.

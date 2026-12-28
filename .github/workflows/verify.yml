@@ -1,0 +1,41 @@
+name: Verify Link
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sdk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test runtime/test/sdk.test.mjs
+      - run: node runtime/src/cli.mjs run examples/hosted/hello.mjs --virtual
+      - run: bash tests/test-firmware.sh
+  firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/setup-arduino-cli@v2
+      - run: arduino-cli core update-index
+      - run: arduino-cli core install arduino:avr
+      - run: arduino-cli compile --fqbn arduino:avr:uno --libraries firmware/libraries firmware/LinkReference
+      - run: arduino-cli compile --fqbn arduino:avr:uno examples/native/Blink
+  studio:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - uses: microsoft/setup-msbuild@v2
+      - shell: pwsh
+        run: ./scripts/Build-Studio.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Link-Studio-win-x64
+          path: dist/Link-Studio-win-x64

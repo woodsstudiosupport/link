@@ -1,0 +1,12 @@
+{
+  "name": "@woodsstudio/link-sdk",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "type": "module",
+  "description": "Link hosted SDK and reference runtime",
+  "exports": "./src/index.mjs",
+  "bin": {"link": "./src/cli.mjs"},
+  "engines": {"node": ">=20"},
+  "scripts": {"test":"node --test", "link":"node src/cli.mjs"},
+  "optionalDependencies": {"serialport":"^12.0.0"}
+}

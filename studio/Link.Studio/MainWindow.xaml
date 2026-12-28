@@ -1,0 +1,71 @@
+<Window x:Class="Link.Studio.MainWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <Grid x:Name="Root" RequestedTheme="Dark" Background="#121318" Padding="18" RowSpacing="12">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <Grid ColumnSpacing="12">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+   <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+    <Border Background="#AA9AF2" CornerRadius="11" Width="42" Height="42"><TextBlock Text="↔" FontSize="24" Foreground="#171420" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+    <StackPanel><TextBlock Text="Link Studio" FontSize="25" FontWeight="SemiBold"/><TextBlock Text="Woods Studio  •  Developer workspace" Foreground="#A6A7B6" FontSize="12"/></StackPanel>
+   </StackPanel>
+   <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+    <ComboBox x:Name="Mode" Width="128" SelectedIndex="0"><ComboBoxItem Content="Native"/><ComboBoxItem Content="Hosted"/><ComboBoxItem Content="Virtual"/></ComboBox>
+    <ComboBox x:Name="Ports" MinWidth="110" PlaceholderText="Serial port"/>
+    <Button Content="Refresh" Click="Refresh_Click"/>
+    <Button x:Name="StopButton" Content="Stop" Click="Stop_Click" IsEnabled="False"/>
+   </StackPanel>
+  </Grid>
+  <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8">
+    <Button Content="New" Click="New_Click"/><Button Content="Open" Click="Open_Click"/><Button Content="Save" Click="Save_Click"/>
+    <Button Content="Build" Click="Build_Click"/>
+    <Button Content="Upload" Click="Upload_Click" Background="#AA9AF2" Foreground="#171420"/>
+    <Button Content="Run hosted" Click="Run_Click"/>
+   </StackPanel>
+  <Grid Grid.Row="2" ColumnSpacing="12">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="212"/><ColumnDefinition Width="*"/><ColumnDefinition Width="245"/></Grid.ColumnDefinitions>
+   <Border Background="#1E2029" CornerRadius="12" Padding="14">
+    <ScrollViewer><StackPanel Spacing="13">
+      <TextBlock Text="PROJECT" Foreground="#A6A7B6" FontSize="12" FontWeight="SemiBold"/>
+      <TextBlock x:Name="ProjectName" Text="No project selected" TextWrapping="Wrap" FontWeight="SemiBold"/>
+      <TextBlock x:Name="ProjectPath" TextWrapping="Wrap" Foreground="#A6A7B6" FontSize="11"/>
+      <TextBlock Text="Templates" FontSize="15" FontWeight="SemiBold" Margin="0,12,0,0"/>
+      <Button Content="Link Reference" HorizontalAlignment="Stretch" Click="Reference_Click"/>
+      <Button Content="Native Blink" HorizontalAlignment="Stretch" Click="Blink_Click"/>
+      <Button Content="Hosted Hello" HorizontalAlignment="Stretch" Click="Hosted_Click"/>
+      <TextBlock Text="Developer tools" FontSize="15" FontWeight="SemiBold" Margin="0,12,0,0"/>
+      <Button Content="Install AVR core" HorizontalAlignment="Stretch" Click="Install_Click"/>
+      <Button Content="SDK catalogue" HorizontalAlignment="Stretch" Click="Catalogue_Click"/>
+      <Button Content="Open guides" HorizontalAlignment="Stretch" Click="Guides_Click"/>
+      <Button Content="Open workspace" HorizontalAlignment="Stretch" Click="Folder_Click"/>
+    </StackPanel></ScrollViewer>
+   </Border>
+   <Grid Grid.Column="1" RowSpacing="8">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="170"/></Grid.RowDefinitions>
+    <TextBlock x:Name="EditorLabel" Text="Editor" FontWeight="SemiBold" FontSize="15"/>
+    <TextBox Grid.Row="1" x:Name="Editor" AcceptsReturn="True" TextWrapping="NoWrap" FontFamily="Consolas" FontSize="15" Background="#191B23" BorderBrush="#343644" TextChanged="Editor_Changed" ScrollViewer.VerticalScrollBarVisibility="Auto" ScrollViewer.HorizontalScrollBarVisibility="Auto" IsSpellCheckEnabled="False"/>
+    <Grid Grid.Row="2" RowSpacing="5">
+     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+     <StackPanel Orientation="Horizontal" Spacing="8"><TextBlock Text="Output / Serial" FontWeight="SemiBold" VerticalAlignment="Center"/><Button Content="Clear" Click="Clear_Click"/></StackPanel>
+     <TextBox Grid.Row="1" x:Name="Output" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" FontFamily="Consolas" FontSize="12" Background="#191B23" ScrollViewer.VerticalScrollBarVisibility="Auto"/>
+     <Grid Grid.Row="2" ColumnSpacing="6"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBox x:Name="SerialInput" PlaceholderText="Serial message"/><Button Grid.Column="1" Content="Send" Click="Send_Click"/></Grid>
+    </Grid>
+   </Grid>
+   <Border Grid.Column="2" Background="#1E2029" CornerRadius="12" Padding="14">
+    <ScrollViewer><StackPanel Spacing="12">
+      <TextBlock Text="DEVICE" Foreground="#A6A7B6" FontSize="12" FontWeight="SemiBold"/>
+      <Border Background="#313647" CornerRadius="10" Padding="14"><StackPanel Spacing="7"><FontIcon Glyph="&#xE950;" FontSize="35" Foreground="#B9A8FA"/><TextBlock Text="UNO R3" FontSize="19" FontWeight="SemiBold"/><TextBlock Text="ATmega328P · AVR" Foreground="#C2C3D0" FontSize="12"/><TextBlock Text="32 KB flash · 2 KB SRAM" Foreground="#C2C3D0" FontSize="12"/></StackPanel></Border>
+      <TextBlock Text="USB connection" FontWeight="SemiBold"/>
+      <TextBlock x:Name="DeviceInfo" Text="No port selected" TextWrapping="Wrap" Foreground="#A6A7B6"/>
+      <ComboBox x:Name="Baud" SelectedIndex="1" HorizontalAlignment="Stretch"><ComboBoxItem Content="9600"/><ComboBoxItem Content="115200"/></ComboBox>
+      <Button x:Name="MonitorButton" Content="Open serial monitor" HorizontalAlignment="Stretch" Click="Monitor_Click"/>
+      <TextBlock Text="Link Runtime" FontWeight="SemiBold" Margin="0,10,0,0"/>
+      <Button Content="Identify device" HorizontalAlignment="Stretch" Click="Identify_Click"/>
+      <Button Content="Test built-in LED" HorizontalAlignment="Stretch" Click="Led_Click"/>
+      <TextBlock Text="Runtime tools require Link Reference firmware in Hosted mode. Virtual mode needs no board." Foreground="#A6A7B6" TextWrapping="Wrap" FontSize="12"/>
+    </StackPanel></ScrollViewer>
+   </Border>
+  </Grid>
+  <Grid Grid.Row="3"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock x:Name="Status" Text="Ready" Foreground="#A6A7B6" TextWrapping="Wrap"/><TextBlock Grid.Column="1" Text="0.1 Alpha  •  Materials 2" Foreground="#B9A8FA" FontSize="12"/></Grid>
+ </Grid>
+</Window>

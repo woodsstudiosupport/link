@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "version": "0.1.0-alpha.1",
+  "boards": [
+    {"id":"arduino:avr:uno","name":"Arduino UNO R3","native":true,"hosted":true,"flashBytes":32768,"ramBytes":2048}
+  ],
+  "packages": [
+    {"id":"link-core","name":"Link Core","version":"0.1.0","state":"preview","path":"firmware/libraries/LinkCore"},
+    {"id":"link-sdk","name":"Link Hosted SDK","version":"0.1.0-alpha.1","state":"preview","path":"runtime"},
+    {"id":"link-forma","name":"Forma Device SDK","state":"planned"},
+    {"id":"link-relay","name":"Relay SDK","state":"planned"},
+    {"id":"link-orbit","name":"Orbit SDK","state":"planned"},
+    {"id":"link-nori","name":"Nori SDK","state":"planned"},
+    {"id":"link-materials","name":"Materials SDK","state":"planned"},
+    {"id":"link-guard","name":"Guard SDK","state":"planned"},
+    {"id":"link-obsidian","name":"Obsidian SDK","state":"planned"}
+  ]
+}

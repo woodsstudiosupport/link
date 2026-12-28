@@ -4,7 +4,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 # These files must be deployed together: .NET host/runtime and app-local WinUI.
-$required = @("$App.exe", "$App.dll", "$App.runtimeconfig.json", "$App.deps.json", 'hostfxr.dll','coreclr.dll','Microsoft.UI.Xaml.dll','resources.pri')
+$required = @("$App.exe", "$App.dll", "$App.runtimeconfig.json", "$App.deps.json", 'hostfxr.dll','coreclr.dll','Microsoft.UI.Xaml.dll', "$App.pri", 'App.xbf', 'MainWindow.xbf')
 foreach ($file in $required) {
     if (!(Test-Path -LiteralPath (Join-Path $OutputDirectory $file) -PathType Leaf)) {
         throw "Incomplete self-contained publish: missing $file"
@@ -18,7 +18,9 @@ cd /d "%~dp0"
 if not exist "__APP__.exe" goto incomplete
 if not exist "Microsoft.UI.Xaml.dll" goto incomplete
 if not exist "coreclr.dll" goto incomplete
-if not exist "resources.pri" goto incomplete
+if not exist "__APP__.pri" goto incomplete
+if not exist "App.xbf" goto incomplete
+if not exist "MainWindow.xbf" goto incomplete
 echo Starting __APP__ ...
 start "" /wait "%~dp0__APP__.exe"
 set "RESULT=%ERRORLEVEL%"

@@ -1,0 +1,11 @@
+<Project>
+  <!-- Unpackaged WinUI publishing can omit the app's own built resource index
+       and compiled XAML despite including the Windows App SDK resource files. -->
+  <Target Name="CopyLinkWinUIResources" AfterTargets="Publish" Condition="'$(UseWinUI)' == 'true' and '$(WindowsPackageType)' == 'None'">
+    <ItemGroup>
+      <_LinkWinUIResources Include="$(OutputPath)$(AssemblyName).pri" />
+      <_LinkWinUIResources Include="$(OutputPath)**\*.xbf" Exclude="$(PublishDir)**\*.xbf" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_LinkWinUIResources)" DestinationFiles="@(_LinkWinUIResources->'$(PublishDir)%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

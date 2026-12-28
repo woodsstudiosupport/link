@@ -34,7 +34,7 @@ Open Developer PowerShell for Visual Studio. From the repository root:
 .\dist\Link-Studio-win-x64\Link.Studio.exe
 ```
 
-If downloading a prebuilt Windows artifact instead, extract it fully before launching and run its setup script. Do not run the EXE from inside a ZIP.
+For the initial prebuilt Windows artifact, open the [passing verification run](https://github.com/woodsstudiosupport/link/actions/runs/52279450817), sign in to GitHub if needed, and download Link-Studio-win-x64 under Artifacts. Extract it fully before launching and run its setup script. Do not run the EXE from inside a ZIP.
 
 ## First project: Native
 

@@ -7,9 +7,11 @@
 - [x] Hosted SDK, CLI, virtual transport, pin-free LED abstraction
 - [x] Documentation, examples and package catalogue manifest
 - [x] Hosted runtime virtual unit tests
-- [ ] Windows build, UI smoke test and physical UNO R3 upload/serial verification
+- [x] Windows x64 build and AVR sketch compilation in GitHub Actions
+- [ ] Windows UI smoke test and physical UNO R3 upload/serial verification
 - [x] Public repository created
-- [ ] Verified release artifacts
+- [x] Initial Windows CI download artifact
+- [ ] Permanent GitHub Release distribution
 
 ## 0.2
 Device inspector, more capabilities, robust connection/reconnection, improved diagnostics, runtime service, protocol verification.

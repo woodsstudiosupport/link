@@ -35,6 +35,6 @@ No npm install is necessary for Virtual Mode.
 
 Build using Visual Studio 2022 with the Windows App SDK / WinUI and .NET 8 desktop development components, then run the published Link.Studio.exe. See the setup guide for prerequisites and board installation. Standard native Arduino development does not require LinkReference firmware; hosted mode does.
 
-This is a foundation preview, not a stable release. The Windows project and UNO firmware still need a native Windows build and physical hardware verification. No Woods Studio cloud endpoints are called yet. The SDK is local, not yet published to npm.
+This is a foundation preview, not a stable release. The initial [automated verification run](https://github.com/woodsstudiosupport/link/actions/runs/52279450817) passed the hosted SDK tests, compiled both Arduino sketches for the UNO R3, and published the Windows x64 Studio artifact. Download Link-Studio-win-x64 from the run artifacts while signed into GitHub. Physical USB upload, serial, and interactive Windows smoke tests remain outstanding. No Woods Studio cloud endpoints are called yet. The SDK is local, not yet published to npm.
 
 MIT license for the original Link code and documentation. Arduino CLI and other dependencies retain their separate licenses; they are installed independently.

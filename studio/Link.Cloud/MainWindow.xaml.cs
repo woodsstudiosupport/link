@@ -29,7 +29,7 @@ public sealed partial class MainWindow : Window
 
     public MainWindow()
     {
-        InitializeComponent();Title="Link Cloud — 0.2 Alpha";AppWindow.Resize(new SizeInt32(1050,740));
+        InitializeComponent();Title="Link Cloud — 0.2 Alpha 2";try { AppWindow.Resize(new SizeInt32(1050,740)); } catch { /* Default window size remains usable. */ }
         heartbeat.Tick+=async (_,_)=>{if(!busy&&token!=null)await Guard(Heartbeat);};
         Closed+=(_,_)=>{closed=true;heartbeat.Stop();token=null;http.Dispose();};
     }

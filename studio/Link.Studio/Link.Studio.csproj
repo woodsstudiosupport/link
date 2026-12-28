@@ -9,6 +9,9 @@
     <UseWinUI>true</UseWinUI>
     <WindowsPackageType>None</WindowsPackageType>
     <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <WindowsAppSdkBootstrapInitialize>false</WindowsAppSdkBootstrapInitialize>
+    <WindowsAppSdkUndockedRegFreeWinRTInitialize>true</WindowsAppSdkUndockedRegFreeWinRTInitialize>
+    <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
     <EnableMsixTooling>false</EnableMsixTooling>
     <Platforms>x64</Platforms>
     <PlatformTarget>x64</PlatformTarget>
@@ -16,11 +19,12 @@
     <SelfContained>true</SelfContained>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>0.2.0-alpha.1</Version>
+    <Version>0.2.0-alpha.2</Version>
     <Company>Woods Studio</Company>
     <Product>Link Studio</Product>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="..\Shared\StartupTrace.cs" Link="StartupTrace.cs"/>
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.7.250606001"/>
     <PackageReference Include="System.IO.Ports" Version="8.0.0"/>
   </ItemGroup>

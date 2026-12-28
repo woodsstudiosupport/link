@@ -36,6 +36,9 @@ jobs:
       - uses: microsoft/setup-msbuild@v2
       - shell: pwsh
         run: ./scripts/Build-Studio.ps1
+      - name: Launch published Link Studio
+        shell: pwsh
+        run: ./scripts/Test-WindowsStartup.ps1 -Executable ./dist/Link-Studio-win-x64/Link.Studio.exe
       - uses: actions/upload-artifact@v4
         with:
           name: Link-Studio-win-x64
@@ -50,6 +53,9 @@ jobs:
       - uses: microsoft/setup-msbuild@v2
       - shell: pwsh
         run: ./scripts/Build-Cloud.ps1
+      - name: Launch published Link Cloud
+        shell: pwsh
+        run: ./scripts/Test-WindowsStartup.ps1 -Executable ./dist/Link-Cloud-win-x64/Link.Cloud.exe
       - uses: actions/upload-artifact@v4
         with:
           name: Link-Cloud-win-x64

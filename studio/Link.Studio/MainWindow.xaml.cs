@@ -25,17 +25,17 @@ public sealed partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        Title = "Link Studio — 0.2 Alpha";
-        AppWindow.Resize(new SizeInt32(1280, 800));
+        Title = "Link Studio — 0.2 Alpha 2";
+        try { AppWindow.Resize(new SizeInt32(1280, 800)); } catch { /* Default window size remains usable. */ }
         monitorTimer.Tick += (_,_) => ReadSerial();
         Ports.SelectionChanged += (_,_) => DeviceInfo.Text = SelectedPort is string p ? p + " · selected (UNO R3 target)" : "No port selected";
         Mode.SelectionChanged += (_,_) => UpdateStatus();
         Closed += (_,_) => { StopSerial(); TryStop(); };
-        Directory.CreateDirectory(work);
+        // Create the project folder only when a project is requested, not while starting.
         Editor.Text = "// Create a project or open a sketch to begin.";
         dirty = false;
         RefreshPorts();
-        Log("Link Studio 0.2 Alpha. Use Setup-Toolchain.ps1 to configure the tools.");
+        Log("Link Studio 0.2 Alpha 2. Use Setup-Toolchain.ps1 to configure the tools.");
     }
 
     private string? SelectedPort => Ports.SelectedItem as string;
@@ -46,7 +46,7 @@ public sealed partial class MainWindow : Window
     {
         Output.Text += text + Environment.NewLine;
         if (Output.Text.Length > 50000) Output.Text = Output.Text[^40000..];
-        Output.Select(Output.Text.Length, 0);
+        if (Output.IsLoaded) Output.Select(Output.Text.Length, 0);
     }
     private void Editor_Changed(object sender, TextChangedEventArgs e)
     {

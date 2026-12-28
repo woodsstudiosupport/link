@@ -75,6 +75,8 @@ node runtime/src/cli.mjs run examples/hosted/hello.mjs --port COM3
 Open Hosted Hello, keep the mode Virtual, then click Run hosted. The virtual LED state is simulated and no physical COM port is opened. Or use node runtime/src/cli.mjs blink --virtual.
 
 ## Troubleshooting
+- App won't launch: fully extract the artifact and keep all files together. Double-click the included `Start-Link-Studio.cmd` or `Start-Link-Cloud.cmd` from the extracted folder, and retain any displayed exit code. Repair/install the official [Visual C++ x64 Redistributable](https://aka.ms/vc14/vc_redist.x64.exe) if needed. The apps include .NET and WinUI framework files.
+- Local launch diagnostics: `%LOCALAPPDATA%\WoodsStudio\Link\Logs\Link.Studio-startup.log` and `Link.Cloud-startup.log`. Review before sharing; do not post credentials or project code. If no log was created, the native loader may have failed before managed startup.
 - No COM port: use a known data cable, a different USB port, and Device Manager. Confirm you have a UNO R3 (not R4).
 - Access denied: close other serial monitors, hosted apps and Arduino IDE; only one process can own the hardware port.
 - Firmware timeout: upload LinkReference first, select the correct port, and use 115200 baud. Opening a UNO serial connection may reset the board; the runtime allows startup time.

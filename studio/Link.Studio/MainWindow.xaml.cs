@@ -248,7 +248,7 @@ public sealed partial class MainWindow : Window
     private void Stop_Click(object s,RoutedEventArgs e)=>TryStop();
     private void OpenExternal(string path){try{Process.Start(new ProcessStartInfo(path){UseShellExecute=true});}catch(Exception ex){Log(ex.Message);}}
     private void Folder_Click(object s,RoutedEventArgs e)=>OpenExternal(current!=null?Path.GetDirectoryName(current)!:work);
-    private void Cloud_Click(object s,RoutedEventArgs e)=>OpenExternal("https://linkstudio.pages.dev");
+    private void Cloud_Click(object s,RoutedEventArgs e)=>OpenExternal("https://linkscloud.pages.dev");
     private void Guides_Click(object s,RoutedEventArgs e)=>OpenExternal(Path.Combine(root,"docs"));
     private void Catalogue_Click(object s,RoutedEventArgs e)=>OpenExternal(Path.Combine(root,"registry","packages.json"));
 }

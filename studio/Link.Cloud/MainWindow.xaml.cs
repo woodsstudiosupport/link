@@ -15,7 +15,7 @@ namespace Link.Cloud;
 
 public sealed partial class MainWindow : Window
 {
-    private const string Origin="https://linkstudio.pages.dev";
+    private const string Origin="https://linkscloud.pages.dev";
     private readonly HttpClient http=new(new HttpClientHandler{AllowAutoRedirect=false,UseCookies=false}){BaseAddress=new Uri(Origin),Timeout=TimeSpan.FromSeconds(20)};
     private readonly DispatcherTimer heartbeat=new(){Interval=TimeSpan.FromSeconds(30)};
     private string? token;

@@ -1,6 +1,6 @@
 // Link Cloud Pages advanced-mode worker. No Forma passwords, provider access
 // tokens, or client secrets are retained. All storage is isolated by Forma sub.
-const ORIGIN='https://linkstudio.pages.dev';
+const ORIGIN='https://linkscloud.pages.dev';
 const ISSUER='https://formaaccount.pages.dev';
 const CALLBACK=ORIGIN+'/auth/callback';
 const SESSION_MS=30*60*1000, PAIR_MS=5*60*1000, LIMIT=32768;

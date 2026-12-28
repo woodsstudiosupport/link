@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
 import { makeWorker, verifyIdToken } from '../public/_worker.js';
-const origin='https://linkstudio.pages.dev',issuer='https://formaaccount.pages.dev',client='forma-app-'+'a'.repeat(32);
+const origin='https://linkscloud.pages.dev',issuer='https://formaaccount.pages.dev',client='forma-app-'+'a'.repeat(32);
 const encode=new TextEncoder();
 const sha=async value=>Buffer.from(await crypto.subtle.digest('SHA-256',encode.encode(value))).toString('base64url');
 const pack=value=>Buffer.from(JSON.stringify(value)).toString('base64url');

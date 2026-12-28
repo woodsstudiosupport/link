@@ -16,7 +16,7 @@
   <Border Grid.Row="1" Background="#1E2029" Padding="18" CornerRadius="12">
    <StackPanel Spacing="10">
     <TextBlock x:Name="Account" Text="Connect your Forma workspace" FontSize="20" FontWeight="SemiBold"/>
-    <TextBlock x:Name="Instructions" Text="Sign in at linkstudio.pages.dev, choose Connect a PC, then paste the one-time code below. Pairing shares access to your cloud projects and reports the count of USB serial ports. Code runs only through local Studio." TextWrapping="Wrap" Foreground="#AFB3C4"/>
+    <TextBlock x:Name="Instructions" Text="Sign in at linkscloud.pages.dev, choose Connect a PC, then paste the one-time code below. Pairing shares access to your cloud projects and reports the count of USB serial ports. Code runs only through local Studio." TextWrapping="Wrap" Foreground="#AFB3C4"/>
     <Grid ColumnSpacing="8"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="180"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
      <PasswordBox x:Name="PairCode" PlaceholderText="One-time pairing code" Header="Pairing code" MaxLength="128"/>
      <TextBox Grid.Column="1" x:Name="DeviceName" Header="PC label" Text="Link PC" MaxLength="64"/>

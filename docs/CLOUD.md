@@ -1,6 +1,6 @@
 # Link Cloud · 0.2 Alpha
 
-The web workspace and separate Windows Link Cloud companion are designed for **https://linkstudio.pages.dev** (not a substitute preview hostname). Local Link Studio remains entirely usable offline. Cloud is opt-in.
+The web workspace and separate Windows Link Cloud companion are designed for **https://linkscloud.pages.dev** (not a substitute preview hostname). Local Link Studio remains entirely usable offline. Cloud is opt-in.
 
 ## Provisioning on Cloudflare (one-time)
 
@@ -21,7 +21,7 @@ Insert the new D1 database UUID into the local Wrangler file. Leave the placehol
 
 ```powershell
 npx wrangler d1 migrations apply LINK_DB --remote
-npx wrangler pages deploy public --project-name linkstudio --branch main
+npx wrangler pages deploy public --project-name linkscloud --branch main
 ```
 
 The landing page and privacy notice are available during setup. Protected endpoints fail closed until the DB and valid Forma client ID are configured. Alternatively connect the GitHub repository through Pages using the production branch main, root directory cloud, no build command, and output directory public. Bind LINK_DB in Settings > Bindings and apply migration 0001_link.sql to that dedicated database. Do not deploy the repository root.
@@ -32,8 +32,8 @@ Link uses the existing Forma Connect Studio provider from Materials, not the Sto
 
 - Name: **Link Studio Cloud**
 - Description: Private Arduino and hosted Link projects, PC pairing and explicit project sync.
-- Redirect URI: **https://linkstudio.pages.dev/auth/callback**
-- Privacy: **https://linkstudio.pages.dev/privacy.html**
+- Redirect URI: **https://linkscloud.pages.dev/auth/callback**
+- Privacy: **https://linkscloud.pages.dev/privacy.html**
 - Scopes: **openid profile** (no email or offline_access)
 - Code flow: authorization code / S256 PKCE / public client (no client secret).
 

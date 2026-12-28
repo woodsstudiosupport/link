@@ -11,7 +11,7 @@ From the repo root in PowerShell (Node.js 22+):
 ```powershell
 cd cloud
 npx wrangler login
-npx wrangler pages project create linkstudio --production-branch main
+npx wrangler pages project create linkscloud --production-branch main
 npx wrangler d1 create link-cloud
 Copy-Item wrangler.jsonc.example wrangler.jsonc
 notepad wrangler.jsonc

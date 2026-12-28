@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Link Studio Cloud | Woods Studio</title><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script>
+</head>
+<body>
+<header class="topbar">
+ <a class="brand" href="/"><span class="mark" aria-hidden="true">↔</span><span>Link Studio <span class="cloud">Cloud</span><small>WOODS STUDIO</small></span></a>
+ <nav><a href="https://github.com/woodsstudiosupport/link">GitHub</a><a href="https://github.com/woodsstudiosupport/link/tree/main/docs">Guides</a><button id="signout" hidden class="secondary">Sign out</button></nav>
+</header>
+<main>
+ <section id="welcome" class="welcome">
+  <div class="hero"><span class="eyebrow">LINK CLOUD · ALPHA</span><h1>Your hardware.<br><em>Your workspace.</em></h1><p>Write and manage native Arduino and hosted Link projects in the browser. Connect your Windows PC when you're ready to build, upload or run.</p><a id="login" href="/auth/login" class="primary disabled" aria-disabled="true">Sign in with Forma</a><p id="readiness" class="subtle">Checking service configuration…</p></div>
+  <div class="preview" aria-label="Link Cloud workflow"><div class="preview-header"><span class="dot"></span> Link Workspace <span class="faded">Native</span></div><div class="preview-code"><span class="purple">#include</span> &lt;LinkCore.h&gt;<br><br><span class="purple">void</span> setup() {<br>&nbsp;&nbsp;Link.begin();<br>}<br><br><span class="purple">void</span> loop() {<br>&nbsp;&nbsp;Link.update();<br>}</div><div class="connection"><span class="device-mark">▱</span><div><b>Link Cloud Companion</b><small>Connect with your PC</small></div></div><div class="connection"><span class="device-mark green">●</span><div><b>Arduino UNO R3</b><small>Local execution</small></div></div></div>
+ </section>
+ <section id="workspace" hidden>
+  <div class="workspace-head"><div><span class="eyebrow">DEVELOPER WORKSPACE</span><h1 id="greeting">Your projects</h1><p id="session-note" class="subtle"></p></div><button id="pair" class="primary">Connect a PC</button></div>
+  <div class="workspace-grid">
+   <aside class="panel sidebar"><div class="panel-top"><h2>Projects</h2><button id="new" class="secondary">+ New</button></div><div id="projects" class="project-list"></div><div class="divider"></div><div class="panel-top"><h2>Connected PCs</h2><button id="refresh" class="secondary">Refresh</button></div><div id="devices"></div></aside>
+   <section class="panel edit"><div class="editor-head"><div><h2 id="editor-title">Select a project</h2><small id="revision" class="subtle"></small></div><div class="actions"><button id="export" class="secondary" disabled>Download code</button><button id="save" class="primary" disabled>Save</button></div></div><div class="formrow"><label>Project name<input id="name" maxlength="80" disabled></label><label>Type<select id="kind" disabled><option value="native">Native Arduino</option><option value="hosted">Hosted JavaScript</option></select></label></div><textarea id="code" spellcheck="false" aria-label="Code editor" placeholder="Create a project or select one from your workspace." disabled></textarea><div class="editor-foot"><span>Single-file project · execution stays on your PC</span><button id="delete" class="danger" disabled>Delete project</button></div></section>
+  </div>
+ </section>
+ <p id="status" role="status" aria-live="polite"></p>
+</main>
+<dialog id="pair-dialog"><form method="dialog"><div class="panel-top"><h2>Connect Link Cloud</h2><button aria-label="Close" class="secondary">Close</button></div><p>Open Link Cloud on your Windows PC and paste this one-time pairing code. Only share it with a device you trust.</p><output id="pair-code"></output><button type="button" id="copy" class="primary">Copy code</button><p class="subtle">Expires in five minutes or when your Link session expires. Your PC cannot run or upload cloud code automatically.</p></form></dialog>
+<footer><span>Link Studio Cloud · 0.2 Alpha</span><a href="/privacy.html">Privacy</a><a href="https://github.com/woodsstudiosupport/link/issues">Report an issue</a></footer>
+</body></html>

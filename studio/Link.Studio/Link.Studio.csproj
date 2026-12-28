@@ -16,7 +16,7 @@
     <SelfContained>true</SelfContained>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.2.0-alpha.1</Version>
     <Company>Woods Studio</Company>
     <Product>Link Studio</Product>
   </PropertyGroup>

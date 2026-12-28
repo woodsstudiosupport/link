@@ -1,0 +1,46 @@
+<Window x:Class="Link.Cloud.MainWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <Grid x:Name="Root" RequestedTheme="Dark" Background="#121318" Padding="24" RowSpacing="16">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <Grid ColumnSpacing="12">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+   <StackPanel Orientation="Horizontal" Spacing="12">
+    <Border Background="#AA9AF2" CornerRadius="12" Width="46" Height="46"><TextBlock Text="↔" FontSize="28" Foreground="#171420" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+    <StackPanel><TextBlock Text="Link Cloud" FontSize="28" FontWeight="SemiBold"/><TextBlock Text="Woods Studio · PC companion" Foreground="#A6A7B6" FontSize="12"/></StackPanel>
+   </StackPanel>
+   <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+    <Button Content="Open web workspace" Click="Web_Click" Background="#AA9AF2" Foreground="#171420"/><Button x:Name="Disconnect" Content="Disconnect" Click="Disconnect_Click" IsEnabled="False"/>
+   </StackPanel>
+  </Grid>
+  <Border Grid.Row="1" Background="#1E2029" Padding="18" CornerRadius="12">
+   <StackPanel Spacing="10">
+    <TextBlock x:Name="Account" Text="Connect your Forma workspace" FontSize="20" FontWeight="SemiBold"/>
+    <TextBlock x:Name="Instructions" Text="Sign in at linkstudio.pages.dev, choose Connect a PC, then paste the one-time code below. Pairing shares access to your cloud projects and reports the count of USB serial ports. Code runs only through local Studio." TextWrapping="Wrap" Foreground="#AFB3C4"/>
+    <Grid ColumnSpacing="8"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="180"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+     <PasswordBox x:Name="PairCode" PlaceholderText="One-time pairing code" Header="Pairing code" MaxLength="128"/>
+     <TextBox Grid.Column="1" x:Name="DeviceName" Header="PC label" Text="Link PC" MaxLength="64"/>
+     <Button Grid.Column="2" x:Name="PairButton" Content="Connect" Click="Pair_Click" VerticalAlignment="Bottom" Background="#AA9AF2" Foreground="#171420"/>
+    </Grid>
+   </StackPanel>
+  </Border>
+  <Grid Grid.Row="2" ColumnSpacing="14">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="280"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+   <Border Background="#1E2029" CornerRadius="12" Padding="14">
+    <Grid RowSpacing="10"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+     <StackPanel Orientation="Horizontal" Spacing="10"><TextBlock Text="Cloud projects" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center"/><Button x:Name="Refresh" Content="Refresh" Click="Refresh_Click" IsEnabled="False"/></StackPanel>
+     <ListView Grid.Row="1" x:Name="Projects" DisplayMemberPath="Label" SelectionChanged="Selection_Changed"/>
+     <Button Grid.Row="2" x:Name="Import" Content="Upload local file as new project" Click="Import_Click" IsEnabled="False" HorizontalAlignment="Stretch"/>
+     <TextBlock Grid.Row="3" x:Name="Ports" Text="Serial ports: not connected" Foreground="#B7B8C5" TextWrapping="Wrap"/>
+    </Grid>
+   </Border>
+   <Grid Grid.Column="1" RowSpacing="10">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <StackPanel Spacing="4"><TextBlock x:Name="ProjectTitle" Text="Select a project" FontSize="20" FontWeight="SemiBold"/><TextBlock x:Name="ProjectDetail" Foreground="#A6A7B6" Text="Download a project to build and upload locally."/></StackPanel>
+    <TextBox Grid.Row="1" x:Name="Preview" IsReadOnly="True" AcceptsReturn="True" TextWrapping="NoWrap" FontFamily="Consolas" FontSize="14" ScrollViewer.VerticalScrollBarVisibility="Auto" ScrollViewer.HorizontalScrollBarVisibility="Auto"/>
+    <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8"><Button x:Name="Download" Content="Download project" Click="Download_Click" IsEnabled="False" Background="#AA9AF2" Foreground="#171420"/><Button x:Name="Replace" Content="Update from local file" Click="Replace_Click" IsEnabled="False"/></StackPanel>
+   </Grid>
+  </Grid>
+  <Grid Grid.Row="3"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock x:Name="Status" Text="Not paired" Foreground="#A6A7B6" TextWrapping="Wrap"/><TextBlock Grid.Column="1" Text="0.2 Alpha · Materials 2" Foreground="#B9A8FA" FontSize="12"/></Grid>
+ </Grid>
+</Window>

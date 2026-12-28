@@ -36,11 +36,16 @@ export class SerialTransport extends EventEmitter {
     catch { throw new Error('Install the serial driver: cd runtime; npm install --include=optional'); }
     const port = new SerialPort({ path, baudRate: 115200, autoOpen: false });
     const transport = new this(port);
-    await new Promise((resolve,reject)=>port.open(e=>e?reject(e):resolve()));
-    // Opening the UNO serial connection typically resets its sketch.
-    await delay(2200);
-    if (!port.isOpen) throw new Error('Serial port disconnected while opening');
-    return transport;
+    try {
+      await new Promise((resolve,reject)=>port.open(e=>e?reject(e):resolve()));
+      // Opening the UNO serial connection typically resets its sketch.
+      await delay(2200);
+      if (!port.isOpen) throw new Error('Serial port disconnected while opening');
+      return transport;
+    } catch (error) {
+      await transport.close().catch(()=>{});
+      throw error;
+    }
   }
   async write(frame) { await new Promise((resolve,reject)=>this.port.write(frame,e=>e?reject(e):resolve())); }
   async close() { if(this.port.isOpen) await new Promise((resolve,reject)=>this.port.close(e=>e?reject(e):resolve())); }
@@ -119,5 +124,13 @@ export async function connect({port, virtual=false, timeout}={}) {
   if(port && virtual) throw new Error('Select either virtual or serial transport');
   const transport=virtual?new VirtualTransport():await SerialTransport.open(port);
   const device=new LinkDevice(transport,{timeout});
-  try { await device.info(); return device; } catch(e) { await device.close().catch(()=>{}); throw e; }
+  try {
+    for (let attempt=0;;attempt++) {
+      try { await device.info(); return device; }
+      catch(e) {
+        if (virtual || attempt>=2 || !String(e.message).includes('timed out')) throw e;
+        await delay(250);
+      }
+    }
+  } catch(e) { await device.close().catch(()=>{}); throw e; }
 }

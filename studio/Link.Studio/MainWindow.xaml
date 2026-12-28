@@ -36,6 +36,7 @@
       <TextBlock Text="Developer tools" FontSize="15" FontWeight="SemiBold" Margin="0,12,0,0"/>
       <Button Content="Install AVR core" HorizontalAlignment="Stretch" Click="Install_Click"/>
       <Button Content="SDK catalogue" HorizontalAlignment="Stretch" Click="Catalogue_Click"/>
+      <Button Content="Link Cloud workspace" HorizontalAlignment="Stretch" Click="Cloud_Click"/>
       <Button Content="Open guides" HorizontalAlignment="Stretch" Click="Guides_Click"/>
       <Button Content="Open workspace" HorizontalAlignment="Stretch" Click="Folder_Click"/>
     </StackPanel></ScrollViewer>
@@ -66,6 +67,6 @@
     </StackPanel></ScrollViewer>
    </Border>
   </Grid>
-  <Grid Grid.Row="3"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock x:Name="Status" Text="Ready" Foreground="#A6A7B6" TextWrapping="Wrap"/><TextBlock Grid.Column="1" Text="0.1 Alpha  •  Materials 2" Foreground="#B9A8FA" FontSize="12"/></Grid>
+  <Grid Grid.Row="3"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock x:Name="Status" Text="Ready" Foreground="#A6A7B6" TextWrapping="Wrap"/><TextBlock Grid.Column="1" Text="0.2 Alpha  •  Materials 2" Foreground="#B9A8FA" FontSize="12"/></Grid>
  </Grid>
 </Window>

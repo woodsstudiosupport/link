@@ -19,12 +19,13 @@ public sealed partial class MainWindow : Window
     private string? current;
     private bool dirty, busy, initializing;
     private Process? running;
+    private bool cancelRequested;
     private SerialPort? serial;
 
     public MainWindow()
     {
         InitializeComponent();
-        Title = "Link Studio — 0.1 Alpha";
+        Title = "Link Studio — 0.2 Alpha";
         AppWindow.Resize(new SizeInt32(1280, 800));
         monitorTimer.Tick += (_,_) => ReadSerial();
         Ports.SelectionChanged += (_,_) => DeviceInfo.Text = SelectedPort is string p ? p + " · selected (UNO R3 target)" : "No port selected";
@@ -34,7 +35,7 @@ public sealed partial class MainWindow : Window
         Editor.Text = "// Create a project or open a sketch to begin.";
         dirty = false;
         RefreshPorts();
-        Log("Link Studio 0.1 Alpha. Use Setup-Toolchain.ps1 to configure the tools.");
+        Log("Link Studio 0.2 Alpha. Use Setup-Toolchain.ps1 to configure the tools.");
     }
 
     private string? SelectedPort => Ports.SelectedItem as string;
@@ -57,7 +58,8 @@ public sealed partial class MainWindow : Window
         try {
             Ports.ItemsSource = SerialPort.GetPortNames().OrderBy(x => x).ToArray();
             if (old != null && Ports.Items.Contains(old)) Ports.SelectedItem = old;
-            else if (Ports.Items.Count > 0) Ports.SelectedIndex = 0;
+            else if (Ports.Items.Count == 1) Ports.SelectedIndex = 0;
+            else Ports.SelectedIndex = -1;
             UpdateStatus();
         } catch(Exception e) { Log(e.Message); }
     }
@@ -100,7 +102,8 @@ public sealed partial class MainWindow : Window
     private void Save()
     {
         if (current == null) throw new InvalidOperationException("Create or open a file first.");
-        File.WriteAllText(current, Editor.Text); dirty=false; EditorLabel.Text=Path.GetFileName(current); UpdateStatus();
+        var temp=current+".link-"+Guid.NewGuid().ToString("N")+".tmp";
+        try{File.WriteAllText(temp,Editor.Text);File.Move(temp,current,true);}finally{if(File.Exists(temp))File.Delete(temp);} dirty=false; EditorLabel.Text=Path.GetFileName(current); UpdateStatus();
     }
     private async Task Template(string name, string relative, string extension)
     {
@@ -147,7 +150,7 @@ public sealed partial class MainWindow : Window
     private async Task Guard(Func<Task> action)
     {
         if(busy) return;
-        busy=true; Editor.IsReadOnly=true; StopButton.IsEnabled=true; UpdateStatus();
+        busy=true; cancelRequested=false; Editor.IsReadOnly=true; StopButton.IsEnabled=true; UpdateStatus();
         try { await action(); } catch(Exception ex) { Log("Error: "+ex.Message); }
         finally { running=null; busy=false; Editor.IsReadOnly=false; StopButton.IsEnabled=false; UpdateStatus(); }
     }
@@ -157,13 +160,24 @@ public sealed partial class MainWindow : Window
         using var proc=new Process { StartInfo=new ProcessStartInfo(executable) { UseShellExecute=false,RedirectStandardOutput=true,RedirectStandardError=true,CreateNoWindow=true,WorkingDirectory=root } };
         foreach(var arg in args) proc.StartInfo.ArgumentList.Add(arg);
         Log("> "+Path.GetFileName(executable)+" "+string.Join(" ",proc.StartInfo.ArgumentList.Select(a=>a.Contains(' ')? "\""+a+"\"":a)));
+        if(cancelRequested) throw new OperationCanceledException("Operation cancelled.");
         if(!proc.Start()) throw new InvalidOperationException("Could not start tool.");
         running=proc;
-        var stdout=proc.StandardOutput.ReadToEndAsync(); var stderr=proc.StandardError.ReadToEndAsync();
+        var stdout=ReadOutput(proc.StandardOutput,logOutput); var stderr=ReadOutput(proc.StandardError,logOutput);
         await proc.WaitForExitAsync();
         var result=new Result(proc.ExitCode,await stdout,await stderr);
-        if(logOutput) { if(!string.IsNullOrWhiteSpace(result.Stdout)) Log(result.Stdout.TrimEnd()); if(!string.IsNullOrWhiteSpace(result.Stderr)) Log(result.Stderr.TrimEnd()); Log("Exit code: "+result.Code); }
+        if(logOutput) Log("Exit code: "+result.Code);
         running=null; return result;
+    }
+    private async Task<string> ReadOutput(StreamReader reader,bool logOutput)
+    {
+        var buffer=new System.Text.StringBuilder();
+        while(await reader.ReadLineAsync() is string line)
+        {
+            if(buffer.Length<200000) buffer.AppendLine(line);
+            if(logOutput) Log(line);
+        }
+        return buffer.ToString();
     }
     private async Task Compile(bool upload)
     {
@@ -173,6 +187,7 @@ public sealed partial class MainWindow : Window
         var build=Path.Combine(Path.GetTempPath(),"link-build-"+Guid.NewGuid().ToString("N")); Directory.CreateDirectory(build);
         try {
             var result=await Execute(Cli(),new[]{"compile","--fqbn",Board,"--libraries",Path.Combine(root,"firmware","libraries"),"--output-dir",build,sketch});
+            if(cancelRequested) throw new OperationCanceledException("Operation cancelled.");
             if(result.Code!=0) throw new InvalidOperationException("Compilation failed. See output.");
             if(upload) {
                 var flash=await Execute(Cli(),new[]{"upload","--port",port!,"--fqbn",Board,"--input-dir",build,sketch});
@@ -229,10 +244,11 @@ public sealed partial class MainWindow : Window
         try{if(serial is not {IsOpen:true})throw new InvalidOperationException("Open serial monitor first.");serial.WriteLine(SerialInput.Text);Log("> "+SerialInput.Text);SerialInput.Text="";}
         catch(Exception ex){Log(ex.Message);}
     }
-    private void TryStop(){try{if(running is {HasExited:false})running.Kill(entireProcessTree:true);}catch{}}
+    private void TryStop(){cancelRequested=true;try{if(running is {HasExited:false})running.Kill(entireProcessTree:true);}catch{}}
     private void Stop_Click(object s,RoutedEventArgs e)=>TryStop();
     private void OpenExternal(string path){try{Process.Start(new ProcessStartInfo(path){UseShellExecute=true});}catch(Exception ex){Log(ex.Message);}}
     private void Folder_Click(object s,RoutedEventArgs e)=>OpenExternal(current!=null?Path.GetDirectoryName(current)!:work);
+    private void Cloud_Click(object s,RoutedEventArgs e)=>OpenExternal("https://linkstudio.pages.dev");
     private void Guides_Click(object s,RoutedEventArgs e)=>OpenExternal(Path.Combine(root,"docs"));
     private void Catalogue_Click(object s,RoutedEventArgs e)=>OpenExternal(Path.Combine(root,"registry","packages.json"));
 }

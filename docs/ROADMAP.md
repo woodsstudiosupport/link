@@ -14,7 +14,13 @@
 - [ ] Permanent GitHub Release distribution
 
 ## 0.2
-Device inspector, more capabilities, robust connection/reconnection, improved diagnostics, runtime service, protocol verification.
+- [x] Safer COM selection, atomic editor save, streamed build output and USB handshake retries
+- [x] Cloud Pages source, scoped D1 project storage, browser Forma authorization and PC pairing
+- [x] Separate Link Cloud Windows companion source
+- [x] Local tests for ES256 identity, account isolation, conflict handling, pairing and revocation
+- [ ] Production Pages/D1 and registered Forma client; live end-to-end sign-in and pairing
+- [ ] Windows UI and physical UNO R3 testing
+- [ ] Device inspector, expanded capabilities and runtime service
 
 ## 0.3
 Code highlighting/autocomplete, multi-file project tree, package installation, GitHub projects, additional hosted languages.
